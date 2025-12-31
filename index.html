@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎆 Chúc Mừng Năm Mới 2026 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 182, 193, 0.8),
+                         0 0 40px rgba(255, 105, 180, 0.6);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 182, 193, 0.8), 0 0 40px rgba(255, 105, 180, 0.6); }
+            50% { text-shadow: 0 0 30px rgba(255, 182, 193, 1), 0 0 60px rgba(255, 105, 180, 0.9); }
+        }
+
+        .year {
+            font-size: 6em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #ffeaa7, #ff9a9e);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .envelope-btn {
+            margin-top: 50px;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.5);
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .envelope-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 154, 158, 0.7);
+        }
+
+        /* Letter Modal */
+        .letter-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .letter-modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .letter {
+            background: linear-gradient(135deg, #fff5f5, #ffe4e9);
+            padding: 60px 50px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: letterOpen 0.8s ease;
+            position: relative;
+            color: #7d5a5a;
+        }
+
+        @keyframes letterOpen {
+            0% {
+                transform: scale(0.5) rotateX(-90deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotateX(0);
+                opacity: 1;
+            }
+        }
+
+        .letter h2 {
+            color: #ff6b9d;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .letter p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .letter .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 40px;
+            font-size: 1.3em;
+            color: #ff6b9d;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+            background: #ff4081;
+        }
+
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            animation: float 4s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .year { font-size: 4em; }
+            .envelope-btn { font-size: 1.2em; padding: 15px 40px; }
+            .letter { padding: 40px 30px; }
+            .letter h2 { font-size: 2em; }
+            .letter p { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworksCanvas"></canvas>
+    
+    <div class="hearts" id="hearts"></div>
+
+    <div class="content">
+        <h1>🎆 Chúc Mừng Năm Mới 🎆</h1>
+        <div class="year">2026</div>
+        <button class="envelope-btn" onclick="openLetter()">
+            💌 Mở Thư Của Anh
+        </button>
+    </div>
+
+    <div class="letter-modal" id="letterModal">
+        <div class="letter">
+            <button class="close-btn" onclick="closeLetter()">×</button>
+            <h2>💕 Gửi Người Em Yêu 💕</h2>
+            <p>
+                Năm mới 2026 đến rồi, anh chỉ muốn nói với em rằng...
+            </p>
+            <p>
+                Cảm ơn em đã luôn ở bên anh trong suốt thời gian qua. 
+                Những khoảnh khắc bên em là những khoảnh khắc hạnh phúc nhất của anh.
+                Em là ánh sáng trong cuộc đời anh, là lý do anh mỉm cười mỗi ngày.
+            </p>
+            <p>
+                Năm mới này, anh chúc em luôn xinh đẹp, rạng rỡ và thành công trong mọi điều.
+                Mong rằng nụ cười tươi tắn của em sẽ luôn nở trên môi.
+                Hy vọng chúng mình sẽ có thêm nhiều kỷ niệm đẹp bên nhau, 
+                vượt qua mọi khó khăn và cùng nhau xây dựng một tương lai tươi sáng.
+            </p>
+            <p>
+                Anh yêu em nhiều lắm! ❤️
+            </p>
+            <p>
+                Chúc em năm mới vui vẻ, an khang thịnh vượng,
+                luôn được hạnh phúc và mãi mãi là người anh yêu thương nhất!
+            </p>
+            <div class="signature">
+                Yêu em, <br>
+                💖 Người của em 💖
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Canvas setup
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Fireworks particles
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 8,
+                    y: (Math.random() - 0.5) * 8
+                };
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+                this.size = Math.random() * 3 + 2;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update() {
+                this.velocity.y += 0.1;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+            }
+        }
+
+        let particles = [];
+
+        // Pink-themed colors for fireworks
+        const colors = [
+            '#ff9a9e', '#fecfef', '#ff6b9d', '#ffc3a0',
+            '#ff9a9e', '#fad0c4', '#ffeaa7', '#ff6b9d',
+            '#ff7eb3', '#ff758c', '#ffb6c1', '#ffa6c9'
+        ];
+
+        function createFirework(x, y) {
+            const particleCount = 80;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+
+            // Play firework sound
+            playFireworkSound();
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((particle, index) => {
+                if (particle.alpha <= 0) {
+                    particles.splice(index, 1);
+                } else {
+                    particle.update();
+                    particle.draw();
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        // Auto fireworks
+        setInterval(() => {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height * 0.6;
+            createFirework(x, y);
+        }, 800);
+
+        // Click to create fireworks
+        canvas.addEventListener('click', (e) => {
+            createFirework(e.clientX, e.clientY);
+        });
+
+        animate();
+
+        // Audio setup
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Master volume control
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.6; // Giảm volume tổng thể
+        masterGain.connect(audioCtx.destination);
+
+        // Firework sound from MP3
+        let fireworkAudio = new Audio('tieng_phao_hoa_no-www_tiengdong_com.mp3');
+        fireworkAudio.volume = 0.2; // Volume vừa phải
+        fireworkAudio.preload = 'auto';
+
+        function playFireworkSound() {
+            // Clone audio để có thể phát nhiều lần đồng thời
+            const sound = fireworkAudio.cloneNode();
+            sound.volume = 0.25 + Math.random() * 0.15; // Random volume 0.25-0.4
+            
+            // Set currentTime sau khi audio đã sẵn sàng
+            sound.addEventListener('loadedmetadata', () => {
+                sound.currentTime = 2; // Skip 2 giây đầu
+            }, { once: true });
+            
+            sound.play().catch(e => console.log('Audio play failed:', e));
+        }
+
+        // Background ambient music (êm tai)
+        let ambientOscillators = [];
+        let isAmbientPlaying = false;
+
+        function playAmbientMusic() {
+            if (isAmbientPlaying) return;
+            isAmbientPlaying = true;
+
+            // Tạo nhạc nền ambient với các hợp âm êm tai
+            const chords = [
+                [261.63, 329.63, 392.00], // C major
+                [293.66, 369.99, 440.00], // D minor
+                [329.63, 392.00, 493.88], // E minor
+                [349.23, 440.00, 523.25], // F major
+            ];
+
+            function playChord(frequencies, duration = 4000) {
+                const oscillators = frequencies.map((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    const filter = audioCtx.createBiquadFilter();
+                    
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(masterGain);
+                    
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 800;
+                    filter.Q.value = 1;
+                    
+                    const now = audioCtx.currentTime;
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.03, now + 1); // Fade in
+                    gain.gain.linearRampToValueAtTime(0.03, now + duration/1000 - 1);
+                    gain.gain.linearRampToValueAtTime(0, now + duration/1000); // Fade out
+                    
+                    osc.start(now);
+                    osc.stop(now + duration/1000);
+                    
+                    return {osc, gain};
+                });
+                
+                ambientOscillators.push(...oscillators);
+            }
+
+            let chordIndex = 0;
+            playChord(chords[chordIndex]);
+            
+            setInterval(() => {
+                chordIndex = (chordIndex + 1) % chords.length;
+                playChord(chords[chordIndex]);
+            }, 4000);
+
+            // Thêm layer reverb/pad mềm mại
+            const padOsc1 = audioCtx.createOscillator();
+            const padOsc2 = audioCtx.createOscillator();
+            const padGain = audioCtx.createGain();
+            const padFilter = audioCtx.createBiquadFilter();
+            
+            padOsc1.connect(padFilter);
+            padOsc2.connect(padFilter);
+            padFilter.connect(padGain);
+            padGain.connect(masterGain);
+            
+            padOsc1.type = 'triangle';
+            padOsc2.type = 'sine';
+            padOsc1.frequency.value = 130.81; // C3
+            padOsc2.frequency.value = 196.00; // G3
+            
+            padFilter.type = 'lowpass';
+            padFilter.frequency.value = 600;
+            padFilter.Q.value = 0.5;
+            
+            padGain.gain.setValueAtTime(0, audioCtx.currentTime);
+            padGain.gain.linearRampToValueAtTime(0.015, audioCtx.currentTime + 3);
+            
+            padOsc1.start();
+            padOsc2.start();
+        }
+
+        // Letter functions
+        function openLetter() {
+            document.getElementById('letterModal').classList.add('active');
+            createHearts();
+            // Play celebration sound
+            playCelebrationSound();
+        }
+
+        function closeLetter() {
+            document.getElementById('letterModal').classList.remove('active');
+        }
+
+        function playCelebrationSound() {
+            // Melody nhẹ nhàng, êm tai
+            const melody = [
+                {freq: 523, duration: 0.2}, // C
+                {freq: 587, duration: 0.2}, // D
+                {freq: 659, duration: 0.2}, // E
+                {freq: 698, duration: 0.25}, // F
+                {freq: 784, duration: 0.25}, // G
+                {freq: 880, duration: 0.4}   // A
+            ];
+            
+            melody.forEach((note, i) => {
+                setTimeout(() => {
+                    const now = audioCtx.currentTime;
+                    
+                    // Main tone (soft piano)
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    const filter = audioCtx.createBiquadFilter();
+                    
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(masterGain);
+                    
+                    osc.frequency.value = note.freq;
+                    osc.type = 'sine';
+                    
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 2000;
+                    
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.12, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + note.duration);
+                    
+                    osc.start(now);
+                    osc.stop(now + note.duration);
+                    
+                    // Soft harmony
+                    const harmony = audioCtx.createOscillator();
+                    const harmonyGain = audioCtx.createGain();
+                    harmony.connect(harmonyGain);
+                    harmonyGain.connect(masterGain);
+                    
+                    harmony.frequency.value = note.freq * 1.5;
+                    harmony.type = 'sine';
+                    
+                    harmonyGain.gain.setValueAtTime(0, now);
+                    harmonyGain.gain.linearRampToValueAtTime(0.05, now + 0.02);
+                    harmonyGain.gain.exponentialRampToValueAtTime(0.01, now + note.duration);
+                    
+                    harmony.start(now);
+                    harmony.stop(now + note.duration);
+                    
+                    // Soft bell cho note cuối
+                    if (i === melody.length - 1) {
+                        setTimeout(() => {
+                            const bell = audioCtx.createOscillator();
+                            const bellGain = audioCtx.createGain();
+                            const bellFilter = audioCtx.createBiquadFilter();
+                            
+                            bell.connect(bellFilter);
+                            bellFilter.connect(bellGain);
+                            bellGain.connect(masterGain);
+                            
+                            bell.frequency.value = note.freq * 3;
+                            bell.type = 'sine';
+                            
+                            bellFilter.type = 'lowpass';
+                            bellFilter.frequency.value = 3000;
+                            
+                            bellGain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                            bellGain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.2);
+                            
+                            bell.start(audioCtx.currentTime);
+                            bell.stop(audioCtx.currentTime + 1.2);
+                        }, 50);
+                    }
+                }, i * 150);
+            });
+        }
+
+        // Floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = '💕';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.fontSize = (Math.random() * 2 + 1) + 'em';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 200);
+            }
+        }
+
+        // Initial hearts
+        createHearts();
+        setInterval(createHearts, 5000);
+
+        // Start audio context and ambient music on first interaction
+        document.addEventListener('click', () => {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().then(() => {
+                    playAmbientMusic();
+                });
+            }
+        }, { once: true });
+
+        // Also start on touch
+        document.addEventListener('touchstart', () => {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().then(() => {
+                    playAmbientMusic();
+                });
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
